@@ -1,0 +1,128 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: black;
+    padding: 16px;
+}
+
+h1, h2 {
+    font-family: Arial, Helvetica, sans-serif;
+    color: black;
+}
+
+nav {
+    margin-bottom: 16px;
+}
+
+nav a {
+    margin-right: 16px;
+}
+
+.panel {
+    background-color: #ffffcc;
+    width: 400px;
+    max-width: 100%;
+    padding: 20px;
+    border-style: solid;
+    border-width: 1px;
+    border-color: black;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 4px;
+    margin-bottom: 12px;
+}
+
+input[type="submit"],
+button {
+    color: black;
+    background-color: #e8e8e8;
+    border: 1px solid #e8e8e8;
+    margin-top: 4px;
+    padding: 8px 16px;
+}
+
+.error {
+    color: red;
+}
+
+.success {
+    color: blue;
+}
+
+.dashboard-links {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0 0;
+}
+
+.dashboard-links li {
+    margin-bottom: 12px;
+}
+
+.dashboard-links a {
+    display: block;
+}
+
+#result {
+    margin-top: 16px;
+}
+
+#result p,
+#result li {
+    overflow-wrap: break-word;
+}
+
+.result-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0 0;
+}
+
+.result-list li {
+    margin-bottom: 8px;
+}
+
+#saveButton {
+    margin-top: 12px;
+}
+
+.history-list {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0 0;
+}
+
+.history-list li {
+    margin-bottom: 16px;
+    overflow-wrap: break-word;
+}
+
+.history-list a {
+    color: black;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.history-list p {
+    margin: 0 0 4px 0;
+}
+
+@media (max-width: 640px) {
+    .panel {
+        width: 100%;
+    }
+
+    #result p,
+    #result li,
+    .history-list li {
+        overflow-wrap: break-word;
+    }
+}
