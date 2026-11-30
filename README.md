@@ -1,99 +1,134 @@
 # FoodLabelTrack
 
-Web app that turns food labels into useful information. A signed-in user can register, look up a barcode, save that product, and open it again from History.
-
 ## What you need
 
-- PHP 8, with PDO MySQL
+- PHP 7 or newer (8 recommended), with PDO MySQL
 - MySQL, running on this computer
-- A network connection for barcode lookup (Open Food Facts)
 
 `backend/config.php` holds the database password. It is listed in `.gitignore`. Do not commit it.
 
-## Start MySQL
+The steps below are for Windows. You do them once. After that, see [Run it](#run-it).
 
-Official MySQL install on this Mac:
+## 1. Install PHP and MySQL
 
-```bash
-sudo /usr/local/mysql/support-files/mysql.server start
+In PowerShell (approve any admin prompts):
+
+```powershell
+winget install PHP.PHP.8.3
 ```
 
-That prompt is your Mac login password. Typed characters do not show.
-
-Homebrew MySQL:
-
-```bash
-brew services start mysql
+```powershell
+winget install Oracle.MySQL
 ```
 
-## Create the local database
+If a **MySQL Configurator** window opens, close it. Step 4 does that setup instead.
 
-From the project folder, sign in to MySQL as an account that can create databases (often `root`):
+## 2. Open PowerShell as Administrator
 
-```bash
-mysql -u root -p
+Close PowerShell and open a new one with right-click → **Run as administrator**. It has to be a new window so it can find `php`.
+
+## 3. Turn on PDO MySQL
+
+The Windows PHP download comes with its MySQL driver switched off. These commands make a `php.ini` from PHP's template and switch the driver on:
+
+```powershell
+$dir = Split-Path (Get-Command php).Source
+Copy-Item "$dir\php.ini-development" "$dir\php.ini"
+(Get-Content "$dir\php.ini") -replace '^;extension_dir = "ext"', 'extension_dir = "ext"' -replace '^;extension=pdo_mysql', 'extension=pdo_mysql' | Set-Content "$dir\php.ini"
 ```
 
-If `mysql` is not on your PATH and MySQL is installed under `/usr/local/mysql`:
+Check that it worked. This should print `pdo_mysql`:
 
-```bash
-/usr/local/mysql/bin/mysql -u root -p
+```powershell
+php -m | findstr pdo_mysql
 ```
 
-In the MySQL prompt, create the database, the app user, and the tables. Pick your own password and use that same password in `config.php`.
+## 4. Set up MySQL
 
-```sql
-SOURCE backend/schema.sql;
+In the same Administrator window:
 
-CREATE USER IF NOT EXISTS 'foodlabel'@'localhost' IDENTIFIED BY 'your-password';
-GRANT ALL PRIVILEGES ON foodlabeltrack.* TO 'foodlabel'@'localhost';
-FLUSH PRIVILEGES;
+```powershell
+& "C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqld.exe" --initialize-insecure
 ```
 
-`backend/schema.sql` creates the `foodlabeltrack` database and two tables:
-
-- `users` — name, email, and password hash
-- `products` — one user's saved barcode, name, brand, ingredients, and nutrients. The same user and barcode are not stored twice. Deleting a user removes that user's products.
-
-## Connect the app
-
-```bash
-cp backend/config.example.php backend/config.php
+```powershell
+& "C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqld.exe" --install MySQL84
 ```
 
-Edit `backend/config.php`:
+```powershell
+net start MySQL84
+```
+
+The last command should print *"The MySQL84 service was started successfully."* MySQL now runs as a Windows service and starts with Windows. Its `root` user has no password, which is fine for a database on your own computer.
+
+## 5. Create the database, tables and app user
+
+Go to the project folder, the one that has `index.html`, `frontend`, `backend` and `database` in it. Use your own path:
+
+```powershell
+cd "C:\path\to\FoodLabelTrack"
+```
+
+Tip: type `cd ` and drag the folder from File Explorer into the PowerShell window to paste its path.
+
+```powershell
+& "C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql.exe" -u root -e "CREATE DATABASE IF NOT EXISTS foodlabeltrack CHARACTER SET utf8mb4"
+```
+
+```powershell
+Get-Content database\schema.sql -Raw | & "C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql.exe" -u root foodlabeltrack
+```
+
+```powershell
+& "C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql.exe" -u root -e "CREATE USER IF NOT EXISTS 'foodlabel'@'localhost' IDENTIFIED BY 'your-password'; CREATE USER IF NOT EXISTS 'foodlabel'@'127.0.0.1' IDENTIFIED BY 'your-password'; GRANT ALL PRIVILEGES ON foodlabeltrack.* TO 'foodlabel'@'localhost'; GRANT ALL PRIVILEGES ON foodlabeltrack.* TO 'foodlabel'@'127.0.0.1'; FLUSH PRIVILEGES;"
+```
+
+The app signs in to MySQL as `foodlabel`, not `root`. If you pick a password other than `your-password`, use the same one in `backend/config.php`.
+
+`database/schema.sql` creates four tables and fills one of them:
+
+- `users`: username, email, and password hash. Usernames and emails are not stored twice.
+- `nutrients`: the 12 FDA nutrients with their unit, Daily Value, and whether they are a limit or a goal. Filled in by the schema.
+- `entries`: one food a user ate, with the date, servings, name, brand, and serving size.
+- `entry_nutrients`: that food's label, the amount of each nutrient in one serving.
+
+Deleting a user removes that user's entries. **Running `schema.sql` again deletes all data**, because it drops the tables first.
+
+## 6. Connect the app
+
+If `backend/config.php` doesn't exist yet, create it:
 
 ```php
+<?php
 return [
-    "host" => "localhost",
+    "host" => "127.0.0.1",
+    "port" => 3306,
     "dbname" => "foodlabeltrack",
     "username" => "foodlabel",
     "password" => "your-password",
 ];
 ```
 
-## Start the site
+## Run it
 
-From the project folder (the folder that contains `index.php`):
+Every time, in any PowerShell (it doesn't need to be Administrator), go to the project folder:
 
-```bash
-php -S 127.0.0.1:8080
+```powershell
+cd "C:\path\to\FoodLabelTrack"
 ```
 
-Open http://127.0.0.1:8080
+```powershell
+php -S localhost:8000
+```
 
-Leave that command running while you test. Stop it with Ctrl+C.
+Keep that window open. Open http://localhost:8000 and register. Do not open the `.html` files directly, because PHP can't run that way.
 
-## Test
+## If something goes wrong
 
-1. Open the site and choose **Register**. Create an account. Registration returns you to the login page.
-2. Log in. The dashboard should greet you by name.
-3. Open **Account**, change the name, and save. Log in again with the new name if you also changed the email.
-4. Open **Input** and look up barcode `3017620422003`. The page should show Nutella, the brand, ingredients, and nutrients per 100 g.
-5. Click **Save**. The message is "Saved to history." The page does not reload. Save the same product again. The message is "This product is already in your history."
-6. Open **History**. Click the Nutella row. You should see the saved name, brand, ingredients, nutrients, barcode, and date.
-7. Click **Delete**. History should say "No saved products yet."
-8. Register a second account and open **History**. It should not list the first account's products.
-9. Log out. Input and History should send you to the login page.
-
-A barcode with no Open Food Facts record, such as `0000000000000`, should say that no product was found. An empty barcode should ask you to fill in the required field.
+| Problem | Fix |
+|---|---|
+| `php` is not recognized | Open a new PowerShell window after installing PHP. |
+| `php -m` doesn't show `pdo_mysql` | Run step 3 again. `php --ini` shows which `php.ini` PHP loads. |
+| `Can't connect to MySQL server on 'localhost:3306'` | MySQL isn't running. In an Administrator PowerShell run `net start MySQL84`. |
+| The app says "The database is not available." | MySQL isn't running, or the password in `backend/config.php` doesn't match the `foodlabel` user. |
+| `Address already in use` | Something else uses port 8000. Run `php -S localhost:8001` and open http://localhost:8001. |

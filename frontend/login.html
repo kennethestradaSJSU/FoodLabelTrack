@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Log in - FoodLabelTrack</title>
+</head>
+<body>
+    <h1>FoodLabelTrack</h1>
+    <nav id="nav"></nav>
+
+    <div class="panel">
+        <h2>Log in</h2>
+        <form id="loginForm">
+            <label for="email">Email:</label>
+            <input type="text" name="email" id="email" data-required="true" />
+
+            <label for="password">Password:</label>
+            <input type="password" name="password" id="password" data-required="true" />
+
+            <input type="submit" value="Log in" />
+        </form>
+
+        <p id="error" class="error"></p>
+        <p id="success" class="success"></p>
+        <p>Need an account? <a href="register.html">Register</a></p>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/account.js"></script>
+</body>
+</html>

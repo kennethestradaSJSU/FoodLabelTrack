@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Account - FoodLabelTrack</title>
+</head>
+<body>
+    <h1>FoodLabelTrack</h1>
+    <nav id="nav"></nav>
+
+    <div class="panel">
+        <h2>Account</h2>
+        <form id="accountForm" hidden>
+            <label for="username">Username:</label>
+            <input type="text" name="username" id="username" maxlength="30" data-required="true" />
+
+            <label for="email">Email:</label>
+            <input type="text" name="email" id="email" data-required="true" />
+
+            <label for="current_password">Current password:</label>
+            <input type="password" name="current_password" id="current_password" />
+
+            <label for="new_password">New password:</label>
+            <input type="password" name="new_password" id="new_password" />
+
+            <label for="confirm_password">Confirm new password:</label>
+            <input type="password" name="confirm_password" id="confirm_password" />
+
+            <p>Leave the password fields blank to keep your current password.</p>
+            <input type="submit" value="Save" />
+        </form>
+
+        <p id="error" class="error"></p>
+        <p id="success" class="success"></p>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/account.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 <?php
 
-function db(): PDO
+function db()
 {
     static $pdo = null;
 
@@ -23,7 +23,8 @@ function db(): PDO
         throw new RuntimeException("Database configuration is incomplete.");
     }
 
-    $dsn = "mysql:host=" . $config["host"] . ";dbname=" . $config["dbname"] . ";charset=utf8mb4";
+    $port = isset($config["port"]) ? (int) $config["port"] : 3306;
+    $dsn = "mysql:host=" . $config["host"] . ";port=" . $port . ";dbname=" . $config["dbname"] . ";charset=utf8mb4";
     $pdo = new PDO($dsn, $config["username"], $config["password"], [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,

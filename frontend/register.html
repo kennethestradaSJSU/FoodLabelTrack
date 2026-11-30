@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Register - FoodLabelTrack</title>
+</head>
+<body>
+    <h1>FoodLabelTrack</h1>
+    <nav id="nav"></nav>
+
+    <div class="panel">
+        <h2>Register</h2>
+        <form id="registerForm">
+            <label for="username">Username:</label>
+            <input type="text" name="username" id="username" maxlength="30" data-required="true" />
+
+            <label for="email">Email:</label>
+            <input type="text" name="email" id="email" data-required="true" />
+
+            <label for="password">Password:</label>
+            <input type="password" name="password" id="password" data-required="true" />
+
+            <label for="confirm">Confirm password:</label>
+            <input type="password" name="confirm" id="confirm" data-required="true" />
+
+            <p>Password must be at least 8 characters.</p>
+            <input type="submit" value="Register" />
+        </form>
+
+        <p id="error" class="error"></p>
+        <p>Already have an account? <a href="login.html">Log in</a></p>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/account.js"></script>
+</body>
+</html>

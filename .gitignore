@@ -1,3 +1,8 @@
-config.php
-
 /cs174/
+backend/config.php
+backend/createTablesAndPopulateNutrients.php
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
