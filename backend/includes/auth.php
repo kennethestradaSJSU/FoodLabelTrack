@@ -2,6 +2,8 @@
 
 header("Cache-Control: no-store");
 
+date_default_timezone_set("America/Los_Angeles");
+
 if (session_status() !== PHP_SESSION_ACTIVE) {
     $secure = !empty($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] !== "off";
 
@@ -47,6 +49,12 @@ function csrfToken()
 
 function checkCsrf()
 {
-    $sent = isset($_SERVER["HTTP_X_CSRF_TOKEN"]) ? (string) $_SERVER["HTTP_X_CSRF_TOKEN"] : "";
+    if (isset($_SERVER["HTTP_X_CSRF_TOKEN"])) {
+        $sent = (string) $_SERVER["HTTP_X_CSRF_TOKEN"];
+    } elseif (isset($_POST["csrf"]) && is_string($_POST["csrf"])) {
+        $sent = $_POST["csrf"];
+    } else {
+        $sent = "";
+    }
     return hash_equals(csrfToken(), $sent);
 }

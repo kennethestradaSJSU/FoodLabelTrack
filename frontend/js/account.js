@@ -24,7 +24,7 @@ if (registerForm) {
     loadSession()
         .then(function (session) {
             if (session.loggedIn) {
-                location.replace("index.html");
+                location.replace("dashboard.php");
             }
         })
         .catch(function (error) { showError(error.message); });
@@ -43,7 +43,7 @@ if (loginForm) {
     loadSession()
         .then(function (session) {
             if (session.loggedIn) {
-                location.replace("index.html");
+                location.replace("dashboard.php");
             }
         })
         .catch(function (error) { showError(error.message); });
@@ -58,7 +58,7 @@ if (loginForm) {
             showError(result.message);
             return;
         }
-        location.replace("index.html");
+        location.replace("dashboard.php");
     });
 }
 

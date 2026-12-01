@@ -2,8 +2,7 @@
 loadSession()
     .then(function (session) {
         if (session.loggedIn) {
-            document.getElementById("welcome").textContent = "Welcome, " + session.username + ".";
-            document.getElementById("dashboard").hidden = false;
+            location.replace("dashboard.php");
         } else {
             document.getElementById("home").hidden = false;
         }
