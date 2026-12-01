@@ -1,0 +1,49 @@
+.panel.wide {
+    width: 640px;
+    margin-bottom: 16px;
+}
+
+.report {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+.report th,
+.report td {
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid #d8d8a8;
+}
+
+.report th {
+    font-size: 0.9em;
+}
+
+.flag-good {
+    color: green;
+    font-weight: bold;
+}
+
+.flag-warn {
+    color: #b36b00;
+    font-weight: bold;
+}
+
+.flag-bad {
+    color: red;
+    font-weight: bold;
+}
+
+.note {
+    font-size: 0.85em;
+    color: #555;
+}
+
+.day-list {
+    padding-left: 20px;
+}
+
+.day-list li {
+    margin-bottom: 6px;
+}

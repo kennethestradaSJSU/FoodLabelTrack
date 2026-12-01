@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/history.css">
+    <title>History - FoodLabelTrack</title>
+</head>
+<body>
+    <h1>FoodLabelTrack</h1>
+    <nav id="nav"></nav>
+
+    <div class="panel wide">
+        <h2>History</h2>
+        <label for="date">Day:</label>
+        <input type="date" id="date" />
+        <p id="error" class="error"></p>
+    </div>
+
+    <div id="content" hidden>
+        <div class="panel wide">
+            <h2 id="dayTitle"></h2>
+            <h3>What I ate</h3>
+            <div id="entries"></div>
+            <h3>% Daily Value</h3>
+            <div id="report"></div>
+        </div>
+
+        <div class="panel wide">
+            <h2>Days you logged</h2>
+            <ul id="days" class="day-list"></ul>
+        </div>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/report.js"></script>
+    <script src="js/history.js"></script>
+</body>
+</html>
