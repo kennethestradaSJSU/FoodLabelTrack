@@ -32,6 +32,13 @@
 
             document.getElementById("error").innerHTML = "";
         }
+
+        if (tf !== "" || sf !== "" || ch !== "" || so !== "" || added !== "" || protein !== "" || vit !== "" || cal !== "" || tc !== "" || df !== "" || iron !== "" || pot !== "") {
+            if(isNaN(tf) || isNaN(sf) || isNaN(ch) || isNaN(so) || isNaN(added) || isNaN(protein) || isNaN(vit) || isNaN(cal) || isNaN(tc) || isNaN(df) || isNaN(iron) || isNaN(pot)){
+            event.preventDefault();
+            document.getElementById("error").innerHTML = "Ensure that all nutrient values are numbers";
+        }
+    }
         
     
 });

@@ -13,11 +13,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $apiUrl = "https://world.openfoodfacts.org/api/v3.5/product/$barcode.json";
 
-    $response = @file_get_contents($apiUrl);
-
-    $data = json_decode($response, true);
-
-    $option =[
+        $option =[
         "http" => [
             "header" => "User-Agent: MyFoodApp/1.0\r\n",
             "timeout" => 5
@@ -25,6 +21,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     ];
 
     $context = stream_context_create($option);
+
+
+    $response = @file_get_contents($apiUrl, false, $context);
+
+    $data = json_decode($response, true);
+
 
     if ($response === false) {
         echo "The barcode is invalid or product not found (try again)";
@@ -40,24 +42,24 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             if(isset($name) && !empty($name)) {
                 $foodname = $name;
                 $brandname = $name;
-                $n = $p['nutrient'] ?? "";
+                $n = $p['nutrition'] ?? "";
                 $aset = $n['aggregated_set'] ?? "";
                 $ServingSize = $aset['per'] ?? "";
 
                 $nutrients = $aset['nutrients'] ?? "";
 
-                $Totalfat = $nutrients['fat'][value] ?? "";
-                $Saturatedfat = $nutrients['saturated-fat'][value] ?? "";
-                $Cholesterol = $nutrients['cholesterol'][value] ?? "";
-                $Sodium = $nutrients['sodium'][value] ?? "";
-                $addedsugar = $nutrients['added-sugars'][value] ?? "";
-                $protein = $nutrients['proteins'][value] ?? "";
-                $vd = $nutrients['vitamin-d'][value] ?? "";
-                $Cal = $nutrients['calcium'][value] ?? "";
-                $tc = $nutrients['carbohydrates-total'][value] ?? "";
-                $df = $nutrients['fiber'][value] ?? "";
-                $iron = $nutrients['iron'][value] ?? "";
-                $pot = $nutrients['potassium'][value] ?? "";
+                $Totalfat = $nutrients['fat']['value'] ?? "";
+                $Saturatedfat = $nutrients['saturated-fat']['value'] ?? "";
+                $Cholesterol = $nutrients['cholesterol']['value'] ?? "";
+                $Sodium = $nutrients['sodium']['value'] ?? "";
+                $addedsugar = $nutrients['added-sugars']['value'] ?? "";
+                $protein = $nutrients['proteins']['value'] ?? "";
+                $vd = $nutrients['vitamin-d']['value'] ?? "";
+                $Cal = $nutrients['calcium']['value'] ?? "";
+                $tc = $nutrients['carbohydrates-total']['value'] ?? "";
+                $df = $nutrients['fiber']['value'] ?? "";
+                $iron = $nutrients['iron']['value'] ?? "";
+                $pot = $nutrients['potassium']['value'] ?? "";
             } else {
                 echo "Error: Product name not found.";
                 exit;
@@ -78,6 +80,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         echo "The database couldn't connect";
         exit;
     }
+
+    $pdo->beginTransaction();
+
+
+    try{
 
     $statement = $pdo->prepare(
         'INSERT INTO entries (user_id, eaten_on, servings, barcode, name, brand, serving_label, source)
@@ -197,6 +204,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             'amount' => $pot
         ]);
     }
+
+     $pdo->commit();
+
+} catch (PDOException $e) {
+
+    $pdo->rollBack();
+    echo "Could not save";
+    exit;
+
+}
 
     echo "<p>Added to your History</p>";
 

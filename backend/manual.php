@@ -36,6 +36,11 @@ try{
         exit;
     }
 
+        $pdo->beginTransaction();
+
+
+try{
+
     $statement = $pdo->prepare(
         'INSERT INTO entries (user_id, eaten_on, servings, barcode, name, brand, serving_label, source)
          VALUES (:userId, :eaten_on, :servings, :barcode, :name, :brand, :serving_label, :source)'
@@ -154,6 +159,15 @@ try{
             'amount' => $pot
         ]);
     }
+
+    $pdo->commit();
+
+} catch (PDOException $e) {
+
+    $pdo->rollBack();
+    echo "Could not save";
+    exit;
+}
 
     echo "<p>Added to your History</p>";
 
