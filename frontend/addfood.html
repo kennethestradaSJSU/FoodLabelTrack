@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/history.css">
+    <script type="text/javascript" src="addfood.js" defer></script>
+    <title>Add Food</title>
+</head>
+<body>
+    <h1>insert barcode</h1>
+    <nav id="nav"></nav>
+
+    <form action="addfood.php" method="get" id="add-food-form">
+
+            <p>
+                <label for="foodname">Food Name:</label>
+                <input type="text" id="foodname" name="foodname" >required
+            </p>
+        
+            <p>
+                <label for="Date2">Date Eaten</label>
+                <input type="date" id="Date2" name="Date2" >required
+            </p>
+
+            <p>
+                <label for="ServingSize">Serving Size:</label>
+                <input type="text" id="ServingSize" name="ServingSize" >required
+            </p>
+
+        <button type="submit">Look Up</button>
+    </form>
+
+    <p id="error" class="error"></p>
+
+        <p>Or add food manually</p>
+
+        
+        <button onclick="openM()">Add Food Manually</button>
+
+        <script src="js/addfood.js"></script>
+</body>
+</html>
+    

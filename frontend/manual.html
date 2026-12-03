@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/history.css">
+    <script type="text/javascript" src="manual.js" defer></script>
+    <title>Add Food details Manually</title>
+</head>
+<body>
+    <h1>insert barcode</h1>
+    <nav id="nav"></nav>
+
+    <button onclick="goback()">Go Back</button>
+
+    <script src="js/manual.js"></script>
+
+    <form action="manual.php" method="post" id="add-manual-form">
+        <p>
+        <label for="foodname">Name<br></label<>
+        <input type="text" id="foodname" name="foodname" >required
+        </p>
+
+        <p>
+        <label for="brandname">Brand<br></label>
+        <input type="text" id="brandname" name="brandname" >required
+        </p>
+
+        <p>
+        <label for="ServingSize">Serving Size<br></label>
+        <input type="text" id="ServingSize" name="ServingSize" > required
+        </p>
+
+        <p>
+        <label for="Serving">Servings had<br></label>
+        <input type="text" id="Serving" name="Serving" >required
+        </p>
+
+
+        <p>
+        <label for="Date">Date eaten one<br></label>
+        <input type="date" id="Date" name="Date" >required
+        </p>
+
+        <p>
+        <label for="barcode">Barcode(optional)<br></label>
+        <input type="text" id="barcode" name="barcode" >
+        </p>
+
+        <h1>Per serving</h1>
+        <p>Leave a box blank if the label doesn't list it</p>
+
+        <p>
+        <label for="Totalfat">Total fat<br></label>
+        <input type="text" id="Totalfat" name="Totalfat" >g
+        </p>
+
+        <p>
+        <label for="Saturatedfat">Saturated fat<br></label>
+        <input type="text" id="Saturatedfat" name="Saturatedfat" >g
+        </p>
+
+        <p>
+        <label for="Cholesterol">Cholesterol<br></label>
+        <input type="text" id="Cholesterol" name="Cholesterol" >mg
+        </p>
+
+        <p>
+        <label for="Sodium">Sodium<br></label>
+        <input type="text" id="Sodium" name="Sodium" >mg
+        </p>
+
+        <p>
+        <label for="addedsugar">Added sugar<br></label>
+        <input type="text" id="addedsugar" name="addedsugar" >g
+        </p>
+
+        <p>
+        <label for="protein">Protein<br></label>
+        <input type="text" id="protein" name="protein" >g
+        </p>
+        
+        <p>
+        <label for="vd">Vitamin D<br></label>
+        <input type="text" id="vd" name="vd" >mcg
+        </p>
+
+        <p>
+        <label for="Cal">Calcium<br></label>
+        <input type="text" id="Cal" name="Cal" >mg
+        </p>
+
+        <p>
+        <label for="tc">Total Carbohydrates<br></label>
+        <input type="text" id="tc" name="tc" >g
+        </p>
+
+        <p>
+        <label for="df">Dietary Fiber<br></label>
+        <input type="text" id="df" name="df" >
+        </p>
+
+        <p>
+        <label for="iron">Iron<br></label>
+        <input type="text" id="iron" name="iron" >mg
+        </p>
+
+        <p>
+        <label for="pot">Potassium<br></label>
+        <input type="text" id="pot" name="pot" >mg
+        </p>
+
+        <p id="error"></p>
+        
+        
+        <button type="submit">ADD</button>
+
+    </form>
+</body>
+</html>
+    
