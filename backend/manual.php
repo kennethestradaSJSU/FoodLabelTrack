@@ -49,11 +49,11 @@ try{
     $statement->execute([
         'userId' => $currentUserId,
         'eaten_on' => $Date,
-        'servings' => $ServingSize,
+        'servings' => $Serving,
         'barcode' => $barcode === "" ? null : $barcode,
         'name' => $foodname,
         'brand' => $brandname,
-        'serving_label' => $Serving,
+        'serving_label' => $ServingSize,
         'source' => 'manual'
     ]);
     $newId = $pdo->lastInsertId();

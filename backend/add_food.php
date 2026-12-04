@@ -41,7 +41,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             if(isset($name) && !empty($name)) {
                 $foodname = $name;
-                $brandname = $name;
+                $brandname = $p["brands"] ?? "";
                 $n = $p['nutrition'] ?? "";
                 $aset = $n['aggregated_set'] ?? "";
                 $ServingSize = $aset['per'] ?? "";
@@ -56,10 +56,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $protein = $nutrients['proteins']['value'] ?? "";
                 $vd = $nutrients['vitamin-d']['value'] ?? "";
                 $Cal = $nutrients['calcium']['value'] ?? "";
-                $tc = $nutrients['carbohydrates-total']['value'] ?? "";
+                $tc = $nutrients['carbohydrates-total']['value'] ?? $nutrients['carbohydrates']['value'] ?? "";
                 $df = $nutrients['fiber']['value'] ?? "";
                 $iron = $nutrients['iron']['value'] ?? "";
                 $pot = $nutrients['potassium']['value'] ?? "";
+
+                // Nuutrients given in gram by Open Foods Facts API. Convert them in mg or mcg
+                if ($Cholesterol !== "") { $Cholesterol = $Cholesterol * 1000; }
+                if ($Sodium !== "") { $Sodium = $Sodium * 1000; }
+                if ($Cal !== "") { $Cal = $Cal * 1000; }
+                if ($iron !== "") { $iron = $iron * 1000; }
+                if ($pot !== "") { $pot = $pot * 1000; }
+                if ($vd !== "") { $vd = $vd * 1000000; }
             } else {
                 echo "Error: Product name not found.";
                 exit;
@@ -94,11 +102,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $statement->execute([
         'userId' => $currentUserId,
         'eaten_on' => $Date,
-        'servings' => $ServingSize,
+        'servings' => $Serving,
         'barcode' => $barcode === "" ? null : $barcode,
         'name' => $foodname,
         'brand' => $brandname,
-        'serving_label' => $Serving,
+        'serving_label' => $ServingSize,
         'source' => 'openfoodfacts'
     ]);
     $newId = $pdo->lastInsertId();
