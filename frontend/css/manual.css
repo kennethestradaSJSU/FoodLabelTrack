@@ -1,0 +1,15 @@
+#Totalfat,
+#Saturatedfat,
+#Cholesterol,
+#Sodium,
+#addedsugar,
+#protein,
+#vd,
+#Cal,
+#tc,
+#df,
+#iron,
+#pot {
+    width: calc(100% - 50px);
+    margin-right: 6px;
+}
