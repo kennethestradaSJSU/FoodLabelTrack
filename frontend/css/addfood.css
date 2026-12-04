@@ -1,0 +1,78 @@
+
+
+h1{
+
+    size: 50px;
+    color: rgb(21, 5, 5);
+    font-family: Arial, Helvetica, sans-serif;
+
+}
+
+h2{
+    
+    size: 10px;
+    color: rgb(21, 5, 5);
+
+    margin-top: 90px;
+    margin-bottom: 1px;
+}
+
+p{
+    size: 20px;
+    color: rgb(23, 1, 1);
+}
+
+button{
+    margin-top: 12px;
+    margin-bottom: 12px;
+    float: left;
+    background-color: green;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+input {
+    padding: 8px;
+    width: 200px;
+    margin-right: 8px;
+}
+
+.contactBox{
+    width: 1000px;
+    max-width: 100%;
+    box-sizing: border-box;
+    color: black;
+    background-color: rgb(246, 246, 196);
+    border-color: black;
+    border-width: 3px;
+    border-style: solid;
+    padding-left: 6px;
+
+    margin-top: 10px;
+
+}
+
+.contactBox1{
+    width: 1000px;
+    max-width: 100%;
+    box-sizing: border-box;
+    color: black;
+    background-color: rgb(246, 246, 196);
+    border-color: black;
+    border-width: 3px;
+    border-style: solid;
+    padding-left: 6px;
+
+    margin-top: 5px;
+
+}
+
+
+
+
+
+.panel {
+    overflow: auto;
+}

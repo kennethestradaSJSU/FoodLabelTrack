@@ -4,6 +4,10 @@
 
         window.location.href = "manual.html";
     }
+
+    function goback(){
+            window.location.href = "index.html";
+     }
     
     
     // fill "Date Eaten" with today's date (in the user's own time zone)
@@ -23,9 +27,16 @@
         if (barcode === "" || date === "" || size === "") {
             event.preventDefault();
             document.getElementById("error").innerHTML = "Please fill in all required fields";
-        } else {
+        }
 
-            document.getElementById("error").innerHTML = "";
+        if(barcode.length !== 12 || isNaN(barcode)) {
+            event.preventDefault();
+            document.getElementById("error").innerHTML = "Please enter a valid 12 digit barcode";
+        }
+
+        if(size <= 0 || isNaN(size)) {
+            event.preventDefault();
+            document.getElementById("error").innerHTML = "Please enter a valid serving size";
         }
 
 

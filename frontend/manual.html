@@ -5,17 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/history.css">
+    <link rel="stylesheet" href="css/addfood.css">
     <link rel="stylesheet" href="css/manual.css">
     <script src="js/manual.js" defer></script>
     <title>Add Food details Manually</title>
 </head>
 <body>
-    <h1>Add Food</h1>
+    <h1>Add Food details Manually</h1>
     <nav id="nav"></nav>
 
     <div class="panel wide">
 
     <button onclick="goback()">Go Back</button>
+
+    <p><br><br><br><br><strong>Fill out the form below to add food manually</strong></p>
+
+    <div class="contactBox1"> 
 
     <form action="../backend/manual.php" method="post" id="add-manual-form">
         <p>
@@ -48,10 +53,12 @@
         <label for="barcode">Barcode(optional)<br></label>
         <input type="text" id="barcode" name="barcode" >
         </p>
+    </div>  
 
+    
         <h1>Per serving</h1>
         <p>Leave a box blank if the label doesn't list it</p>
-
+    <div class="contactBox">
         <p>
         <label for="Totalfat">Total fat<br></label>
         <input type="text" id="Totalfat" name="Totalfat" >g
@@ -111,6 +118,8 @@
         <label for="pot">Potassium<br></label>
         <input type="text" id="pot" name="pot" >mg
         </p>
+
+        </div>  
 
         <p id="error"></p>
 

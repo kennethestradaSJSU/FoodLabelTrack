@@ -2,6 +2,8 @@
  function goback(){
         window.location.href = "addfood.html";
  }
+
+ 
  
  const form = document.getElementById("add-manual-form");
     form.addEventListener("submit", function (event) {
@@ -33,12 +35,80 @@
             document.getElementById("error").innerHTML = "";
         }
 
-        if (tf !== "" || sf !== "" || ch !== "" || so !== "" || added !== "" || protein !== "" || vit !== "" || cal !== "" || tc !== "" || df !== "" || iron !== "" || pot !== "") {
-            if(isNaN(tf) || isNaN(sf) || isNaN(ch) || isNaN(so) || isNaN(added) || isNaN(protein) || isNaN(vit) || isNaN(cal) || isNaN(tc) || isNaN(df) || isNaN(iron) || isNaN(pot)){
+        if(barcode.length>6 || barcode.length<14 || isNaN(barcode)) {
             event.preventDefault();
-            document.getElementById("error").innerHTML = "Ensure that all nutrient values are numbers";
+            document.getElementById("error").innerHTML = "Please enter a valid 12 digit barcode";
         }
-    }
+
+        if(size.length > 25) {
+            event.preventDefault();
+            document.getElementById("error").innerHTML = "Please enter a valid serving size";
+        }
+
+        if(served > 99999.99 || isNaN(served)) {
+            event.preventDefault();
+            document.getElementById("error").innerHTML = "Please enter a valid serving";
+        }
+
+        if(tf < 0 || isNaN(tf)) {
+            event.preventDefault();
+            document.getElementById("error").innerHTML = "Please enter a valid total fat value";
+        }
+
+        if(sf < 0 || isNaN(sf)) {
+            event.preventDefault();
+            document.getElementById("error").innerHTML = "Please enter a valid saturated fat value";
+        }
+
+        if(ch < 0 || isNaN(ch)) {
+            event.preventDefault();
+            document.getElementById("error").innerHTML = "Please enter a valid cholesterol value";
+        }
+
+        if(so < 0 || isNaN(so)) {
+            event.preventDefault();
+            document.getElementById("error").innerHTML = "Please enter a valid sodium value";
+        }
+
+        if(added < 0 || isNaN(added)) {
+            event.preventDefault();
+            document.getElementById("error").innerHTML = "Please enter a valid added sugar value";
+        }
+
+        if(protein < 0 || isNaN(protein)) {
+            event.preventDefault();
+            document.getElementById("error").innerHTML = "Please enter a valid protein value";
+        }
+
+        if(vit < 0 || isNaN(vit)) {
+            event.preventDefault();
+            document.getElementById("error").innerHTML = "Please enter a valid vitamin D value";
+        }
+
+        if(cal < 0 || isNaN(cal)) {
+            event.preventDefault();
+            document.getElementById("error").innerHTML = "Please enter a valid calories value";
+        }
+
+        if(tc < 0 || isNaN(tc)) {
+            event.preventDefault();
+            document.getElementById("error").innerHTML = "Please enter a valid total carbohydrate value";
+        }
+
+        if(df < 0 || isNaN(df)) {
+            event.preventDefault();
+            document.getElementById("error").innerHTML = "Please enter a valid dietary fiber value";
+        }
+
+        if(iron < 0 || isNaN(iron)) {
+            event.preventDefault();
+            document.getElementById("error").innerHTML = "Please enter a valid iron value";
+        }
+
+        if(pot < 0 || isNaN(pot)) {
+            event.preventDefault();
+            document.getElementById("error").innerHTML = "Please enter a valid potassium value";
+        }
         
     
 });

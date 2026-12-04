@@ -11,9 +11,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $Date = trim($_POST["Date2"] ?? "");
     $Serving = trim($_POST["ServingSize"] ?? "");
 
-    $apiUrl = "https://world.openfoodfacts.org/api/v3.5/product/$barcode.json";
+    $url = "https://world.openfoodfacts.org/api/v3.5/product/$barcode.json";
 
-        $option =[
+    $option = [
         "http" => [
             "header" => "User-Agent: MyFoodApp/1.0\r\n",
             "timeout" => 5
@@ -22,24 +22,23 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $context = stream_context_create($option);
 
+    $body = @file_get_contents($url, false, $context);
 
-    $response = @file_get_contents($apiUrl, false, $context);
-
-    $data = json_decode($response, true);
-
-
-    if ($response === false) {
-        echo "The barcode is invalid or product not found (try again)";
+    if ($body === false) {
+        echo "<p>The barcode is invalid or product not found (try again)</p>";
         exit;
 
-        }else {
+    }
+
+    $data = json_decode($body, true);
+
 
         if (isset($data["product"])) {
 
             $p = $data["product"];
             $name = $p["product_name"];
 
-            if(isset($name) && !empty($name)) {
+            if(isset($name)) {
                 $foodname = $name;
                 $brandname = $p["brands"] ?? "";
                 $n = $p['nutrition'] ?? "";
@@ -69,15 +68,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 if ($pot !== "") { $pot = $pot * 1000; }
                 if ($vd !== "") { $vd = $vd * 1000000; }
             } else {
-                echo "Error: Product name not found.";
+                echo "Product name not found.";
                 exit;
             }
 
-        } else {
-            echo "Error: Product not found.";
+        
+        }else {
+            echo "Product not found.";
             exit;
         }
-    }
+    
 
 
     try{
@@ -215,17 +215,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
      $pdo->commit();
 
-} catch (PDOException $e) {
+    } catch (PDOException $e) {
 
     $pdo->rollBack();
     echo "Could not save";
     exit;
 
-}
+    }
 
     echo "<p>Added to your History</p>";
+
+}
 
 
     
 
-}
