@@ -11,28 +11,28 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $Date = trim($_POST["Date2"] ?? "");
     $Serving = trim($_POST["ServingSize"] ?? "");
 
-    $apiUrl = "https://world.openfoodfacts.org/api/v3.5/product/$barcode.json";
+    $url = "https://world.openfoodfacts.org/api/v3.5/product/$barcode.json";
 
-        $option =[
-        "http" => [
-            "header" => "User-Agent: MyFoodApp/1.0\r\n",
-            "timeout" => 5
-        ]
-    ];
+    $ch = curl_init($url);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 
-    $context = stream_context_create($option);
+    $body = curl_exec($ch);
 
+    $data = json_decode($body, true);
 
-    $response = @file_get_contents($apiUrl, false, $context);
-
-    $data = json_decode($response, true);
+    curl_close($ch);
 
 
-    if ($response === false) {
-        echo "The barcode is invalid or product not found (try again)";
+    if ($body === false) {
+        echo "<p>The barcode is invalid or product not found (try again)</p>";
         exit;
+       
+    }
 
-        }else {
+    $data = json_decode($body, true);
+
+    curl_close($ch);
+
 
         if (isset($data["product"])) {
 
