@@ -85,6 +85,7 @@ try {
             'daily_value' => rtrim(rtrim(number_format($row['daily_value'], 2, ".", ","), "0"), "."),
             'percent' => $row['percent'],
             'status' => $row['flag'],
+            'class' => flagClass($row['flag']),
         ];
     }
 
@@ -95,7 +96,21 @@ try {
 
 $csrf = htmlspecialchars(csrfToken(), ENT_QUOTES);
 
-$todayText = date("l, F j", strtotime($today));
+$todayText = date("l, F j, Y", strtotime($today));
+
+function flagClass($flag)
+{
+    if ($flag === "Over limit") {
+        return "flag-bad";
+    }
+    if ($flag === "Near limit" || $flag === "Low") {
+        return "flag-warn";
+    }
+    if ($flag === "OK" || $flag === "Met") {
+        return "flag-good";
+    }
+    return "";
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -103,6 +118,7 @@ $todayText = date("l, F j", strtotime($today));
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/history.css">
         <title>
             Dashboard - FoodLabelTrack
         </title>
@@ -110,12 +126,12 @@ $todayText = date("l, F j", strtotime($today));
     <body>
         <main>
             <h1>FoodLabelTrack</h1>
-            <nav>
+            <nav id="nav">
                 <a href="account.html">Account/settings</a>
                 <a href="history.html">History</a>
             </nav>
 
-            <div class="panel">
+            <div class="panel wide">
                 <h2>What I ate today</h2>
                 <p><?php echo $todayText; ?></p>
                 <form action="addfood.html" method="get">
@@ -124,7 +140,7 @@ $todayText = date("l, F j", strtotime($today));
 
                 <?php echo $result; ?>
 
-                <table>
+                <table class="report">
                     <thead>
                         <tr><th>Food</th><th>Servings</th><th></th></tr>
                     </thead>
@@ -157,8 +173,11 @@ $todayText = date("l, F j", strtotime($today));
                         ?>
                     </tbody>
                 </table>
+            </div>
 
-                <table>
+            <div class="panel wide">
+                <h2>% Daily Value</h2>
+                <table class="report">
                     <thead>
                         <tr><th>Nutrient</th><th>Eaten</th><th>Daily Value</th><th>% DV</th><th>Status</th></tr>
                     </thead>
@@ -170,7 +189,7 @@ $todayText = date("l, F j", strtotime($today));
                             echo "<td>$row[eaten] $row[unit]</td>";
                             echo "<td>$row[daily_value] $row[unit]</td>";
                             echo "<td>$row[percent]%</td>";
-                            echo "<td>$row[status]</td>";
+                            echo "<td class='$row[class]'>$row[status]</td>";
                             echo "</tr>";
                         }
                         ?>
