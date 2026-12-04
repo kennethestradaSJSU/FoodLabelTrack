@@ -66,7 +66,7 @@ function renderNav(loggedIn) {
         return;
     }
     const links = loggedIn
-        ? [["dashboard.php", "Dashboard"], ["account.html", "Account"]]
+        ? [["dashboard.php", "Dashboard"], ["addfood.html", "Add food"], ["history.html", "History"], ["account.html", "Account"]]
         : [["index.html", "Home"], ["login.html", "Log in"], ["register.html", "Register"]];
 
     nav.textContent = "";
