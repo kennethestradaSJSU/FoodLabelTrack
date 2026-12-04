@@ -129,6 +129,7 @@ function flagClass($flag)
             <nav id="nav">
                 <a href="account.html">Account/settings</a>
                 <a href="history.html">History</a>
+                <a href="login.html" id="logout">Log out</a>
             </nav>
 
             <div class="panel wide">
@@ -199,5 +200,18 @@ function flagClass($flag)
                 <p>Daily Values are the FDA's, for a 2,000-calorie diet. "Limit" nutrients should stay under 100%; goals are amounts to reach. Total carbohydrate is shown for reference.</p>
             </div>
         </main>
+
+        <script>
+            // Loug out nav for dashboard page
+            document.getElementById("logout").addEventListener("click", function (event) {
+                event.preventDefault();
+                fetch("../backend/logout.php", {
+                    method: "POST",
+                    headers: { "X-CSRF-Token": "<?php echo $csrf; ?>" }
+                }).then(function () {
+                    location.replace("login.html");
+                });
+            });
+        </script>
     </body>
 </html>
