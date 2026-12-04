@@ -35,9 +35,9 @@
             document.getElementById("error").innerHTML = "";
         }
 
-        if(barcode.length>6 || barcode.length<14 || isNaN(barcode)) {
+        if(barcode !== "" && (barcode.length < 8 || barcode.length > 14 || isNaN(barcode))) {
             event.preventDefault();
-            document.getElementById("error").innerHTML = "Please enter a valid 12 digit barcode";
+            document.getElementById("error").innerHTML = "Please enter a valid barcode (8 to 14 digits)";
         }
 
         if(size.length > 25) {
