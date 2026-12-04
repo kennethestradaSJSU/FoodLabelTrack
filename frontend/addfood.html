@@ -3,13 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/history.css">
     <link rel="stylesheet" href="css/addfood.css">
-    <script src="js/addfood.js" defer></script>    
+    <script src="js/addfood.js" defer></script>
     <title>Add Food</title>
 </head>
 <body>
     <h1>ADD FOOD<br> (using barcode number)</h1>
-    <nav id="nav"></nav>
+    <nav id="nav">
+        <a href="index.html">Dashboard</a>
+    </nav>
+
+    <div class="panel wide">
 
     <button onclick="goback()">Go Back</button>
     <br>
@@ -31,7 +37,7 @@
 
             <p class="ServingSize">
                 <label for="ServingSize">Serving(based on serving size)</label>
-                <input type="text" id="ServingSize" name="ServingSize" > required
+                <input type="text" id="ServingSize" name="ServingSize" value="1"> required
             </p>
         </div>
 
@@ -45,6 +51,9 @@
         
         <button type="button" onclick="openMenu()">Add Food Manually</button>
 
+    </div>
+
+    <script src="js/common.js"></script>
 
 </body>
 </html>

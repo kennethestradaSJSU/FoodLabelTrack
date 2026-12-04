@@ -13,20 +13,24 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $url = "https://world.openfoodfacts.org/api/v3.5/product/$barcode.json";
 
-    $ch = curl_init($url);
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    $option = [
+        "http" => [
+            "header" => "User-Agent: MyFoodApp/1.0\r\n",
+            "timeout" => 5
+        ]
+    ];
 
-    $body = curl_exec($ch);
+    $context = stream_context_create($option);
+
+    $body = @file_get_contents($url, false, $context);
 
     if ($body === false) {
         echo "<p>The barcode is invalid or product not found (try again)</p>";
         exit;
-       
+
     }
 
     $data = json_decode($body, true);
-
-    curl_close($ch);
 
 
         if (isset($data["product"])) {
@@ -36,7 +40,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             if(isset($name)) {
                 $foodname = $name;
-                $brandname = $name;
+                $brandname = $p["brands"] ?? "";
                 $n = $p['nutrition'] ?? "";
                 $aset = $n['aggregated_set'] ?? "";
                 $ServingSize = $aset['per'] ?? "";
@@ -51,10 +55,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $protein = $nutrients['proteins']['value'] ?? "";
                 $vd = $nutrients['vitamin-d']['value'] ?? "";
                 $Cal = $nutrients['calcium']['value'] ?? "";
-                $tc = $nutrients['carbohydrates-total']['value'] ?? "";
+                $tc = $nutrients['carbohydrates-total']['value'] ?? $nutrients['carbohydrates']['value'] ?? "";
                 $df = $nutrients['fiber']['value'] ?? "";
                 $iron = $nutrients['iron']['value'] ?? "";
                 $pot = $nutrients['potassium']['value'] ?? "";
+
+                // Nuutrients given in gram by Open Foods Facts API. Convert them in mg or mcg
+                if ($Cholesterol !== "") { $Cholesterol = $Cholesterol * 1000; }
+                if ($Sodium !== "") { $Sodium = $Sodium * 1000; }
+                if ($Cal !== "") { $Cal = $Cal * 1000; }
+                if ($iron !== "") { $iron = $iron * 1000; }
+                if ($pot !== "") { $pot = $pot * 1000; }
+                if ($vd !== "") { $vd = $vd * 1000000; }
             } else {
                 echo "Product name not found.";
                 exit;
