@@ -8,34 +8,42 @@
     <title>Add Food</title>
 </head>
 <body>
-    <h1>Add food</h1>
+    <h1>ADD FOOD<br> (using barcode number)</h1>
     <nav id="nav"></nav>
 
-    <p id="error" class="error"></p>
-
-        <p>Or add food manually(I)</p>
-        
-        <button type="button" onclick="openMenu()">Add Food Manually(see if changes applied)</button>
+    <button onclick="goback()">Go Back</button>
+    <br>
+    <br>
+    <br>
 
     <form action="../backend/add_food.php" method="post" id="add-food-form">
 
-            <p>
+        <div class="contactBox">   
+            <p class="barcode">
                 <label for="barcode">Barcode:</label>
                 <input type="text" id="barcode" name="barcode" > required
             </p>
         
-            <p>
+            <p class="Date2">
                 <label for="Date2">Date Eaten</label>
                 <input type="date" id="Date2" name="Date2" > required
             </p>
 
-            <p>
-                <label for="ServingSize">Serving Size:</label>
+            <p class="ServingSize">
+                <label for="ServingSize">Serving(based on serving size)</label>
                 <input type="text" id="ServingSize" name="ServingSize" > required
             </p>
+        </div>
 
         <button type="submit">Look Up</button>
+
     </form>
+
+    <p id="error" class="error"></p>
+
+        <h2>Or add food manually: </h2>
+        
+        <button type="button" onclick="openMenu()">Add Food Manually</button>
 
 
 </body>

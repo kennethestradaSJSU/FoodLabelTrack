@@ -18,11 +18,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $body = curl_exec($ch);
 
-    $data = json_decode($body, true);
-
-    curl_close($ch);
-
-
     if ($body === false) {
         echo "<p>The barcode is invalid or product not found (try again)</p>";
         exit;
@@ -39,7 +34,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $p = $data["product"];
             $name = $p["product_name"];
 
-            if(isset($name) && !empty($name)) {
+            if(isset($name)) {
                 $foodname = $name;
                 $brandname = $name;
                 $n = $p['nutrition'] ?? "";
@@ -61,15 +56,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $iron = $nutrients['iron']['value'] ?? "";
                 $pot = $nutrients['potassium']['value'] ?? "";
             } else {
-                echo "Error: Product name not found.";
+                echo "Product name not found.";
                 exit;
             }
 
-        } else {
-            echo "Error: Product not found.";
+        
+        }else {
+            echo "Product not found.";
             exit;
         }
-    }
+    
 
 
     try{
@@ -94,11 +90,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $statement->execute([
         'userId' => $currentUserId,
         'eaten_on' => $Date,
-        'servings' => $ServingSize,
+        'servings' => $Serving,
         'barcode' => $barcode === "" ? null : $barcode,
         'name' => $foodname,
         'brand' => $brandname,
-        'serving_label' => $Serving,
+        'serving_label' => $ServingSize,
         'source' => 'openfoodfacts'
     ]);
     $newId = $pdo->lastInsertId();
@@ -207,17 +203,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
      $pdo->commit();
 
-} catch (PDOException $e) {
+    } catch (PDOException $e) {
 
     $pdo->rollBack();
     echo "Could not save";
     exit;
 
-}
+    }
 
     echo "<p>Added to your History</p>";
+
+}
 
 
     
 
-}
