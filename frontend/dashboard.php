@@ -118,7 +118,7 @@ $todayText = date("l, F j", strtotime($today));
             <div class="panel">
                 <h2>What I ate today</h2>
                 <p><?php echo $todayText; ?></p>
-                <form action="add_food.php" method="get">
+                <form action="addfood.html" method="get">
                     <p><input type="submit" value="Add food"></p>
                 </form>
 
