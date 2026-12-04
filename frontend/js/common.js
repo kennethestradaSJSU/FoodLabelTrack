@@ -66,7 +66,9 @@ function renderNav(loggedIn) {
         return;
     }
     const links = loggedIn
-        ? [["dashboard.php", "Dashboard"], ["addfood.html", "Add food"], ["history.html", "History"], ["account.html", "Account"]]
+        ? [["dashboard.php", "Dashboard"], ["account.html", "Account"]].filter(function (link) {
+            return location.pathname.indexOf(link[0]) === -1;
+        })
         : [["index.html", "Home"], ["login.html", "Log in"], ["register.html", "Register"]];
 
     nav.textContent = "";
