@@ -6,6 +6,13 @@
     }
     
     
+    // fill "Date Eaten" with today's date (in the user's own time zone)
+    const now = new Date();
+    document.getElementById("Date2").value = now.getFullYear() + "-"
+        + String(now.getMonth() + 1).padStart(2, "0") + "-"
+        + String(now.getDate()).padStart(2, "0");
+
+
     const form = document.getElementById("add-food-form");
     form.addEventListener("submit", function (event) {
 
